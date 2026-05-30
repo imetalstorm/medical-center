@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Medical Center - Ysabel Rivas</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+
+    min-height:100vh;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    linear-gradient(
+        rgba(0,57,166,.70),
+        rgba(0,57,166,.70)
+    ),
+    url("https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=1920");
+
+    background-size:cover;
+    background-position:center;
+
+}
+
+.container{
+
+    width:600px;
+
+    max-width:95%;
+
+    background:rgba(255,255,255,.95);
+
+    backdrop-filter:blur(10px);
+
+    padding:50px;
+
+    border-radius:20px;
+
+    box-shadow:
+    0 0 30px rgba(0,0,0,.25);
+
+}
+
+.logo{
+
+    text-align:center;
+
+    font-size:70px;
+
+    margin-bottom:15px;
+
+}
+
+h1{
+
+    text-align:center;
+
+    color:#0039a6;
+
+    margin-bottom:10px;
+
+    font-size:34px;
+
+}
+
+.subtitle{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-bottom:30px;
+
+    font-size:16px;
+
+}
+
+.search-box{
+
+    margin-bottom:25px;
+
+}
+
+.search-box input{
+
+    width:100%;
+
+    padding:15px;
+
+    border:1px solid #cfd8e3;
+
+    border-radius:10px;
+
+    font-size:16px;
+
+}
+
+.btn{
+
+    display:block;
+
+    width:100%;
+
+    text-align:center;
+
+    text-decoration:none;
+
+    background:#0039a6;
+
+    color:white;
+
+    padding:20px;
+
+    margin-bottom:20px;
+
+    border-radius:12px;
+
+    font-size:20px;
+
+    transition:.2s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+    opacity:.95;
+
+}
+
+.footer{
+
+    text-align:center;
+
+    margin-top:25px;
+
+    color:#666;
+
+    font-size:14px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="logo">
+🏥
+</div>
+
+<h1>
+MEDICAL CENTER
+</h1>
+
+<div class="subtitle">
+Ufficio Dott.ssa Ysabel Rivas
+</div>
+
+<div class="search-box">
+
+<input
+id="ricerca_paziente"
+placeholder="🔍 Cerca un paziente..."
+onkeydown="cercaPaziente(event)"
+>
+
+</div>
+
+<a
+class="btn"
+href="nuova-cartella.html">
+
+📄 NUOVA CARTELLA CLINICA
+
+</a>
+
+<a
+class="btn"
+href="archivio.html">
+
+📁 ARCHIVIO CARTELLE
+
+</a>
+
+<div class="footer">
+Medical Center Los Santos
+</div>
+
+</div>
+
+<script>
+
+function cercaPaziente(event){
+
+    if(event.key !== "Enter"){
+
+        return;
+
+    }
+
+    const nome =
+        document
+        .getElementById(
+            "ricerca_paziente"
+        )
+        .value
+        .trim();
+
+    if(!nome){
+
+        return;
+
+    }
+
+    window.location.href =
+        "paziente.html?nome=" +
+        encodeURIComponent(nome);
+
+}
+
+</script>
+
+</body>
+</html>
